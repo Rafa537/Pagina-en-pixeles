@@ -8,15 +8,15 @@
 
 /*Variables para los colores que se usan en la página - VARIABLES*/
 :root {
-    --rojo:     #cc0000;
+    --rojo: #cc0000;
     --amarillo: #ffcb05;
-    --azul:     #1a4fa0;
+    --azul: #1a4fa0;
     --azul-nav: #003a8c;
-    --crema:    #fdf8f0;
+    --crema: #fdf8f0;
     --aside-bg: #eef3fb;
-    --texto:      #2c2c2c;
-    --texto-sub:  #5a5a5a;
-    --font:     'Nunito', sans-serif;
+    --texto: #2c2c2c;
+    --texto-sub: #5a5a5a;
+    --font: 'Nunito', sans-serif;
 }
 
 body {
@@ -146,7 +146,7 @@ body {
 #aside ul li a:hover {
     border-left-color: var(--rojo);
     color: var(--rojo);
-    background: rgba(204,0,0,0.05);
+    background: rgba(204, 0, 0, 0.05);
 }
 
 /*MAIN - 1000 px (1200 - 200) - FLEX NO permitido*/
@@ -236,8 +236,9 @@ body {
 
 /*MEDIA QUERIES*/
 
-/*< 1200px*/
+/*< 1200px Esta media query es simplemente para que la página sea responsiva en ese tamaño como máximo, como en el boceto*/
 @media (max-width: 1200px) {
+
     #wrapper,
     #header,
     #nav,
@@ -245,23 +246,36 @@ body {
     #footer {
         width: 100%;
     }
+
     #main {
         width: calc(100% - 200px);
     }
-    #caja-texto{
+
+    #caja-texto {
         border: none;
         min-height: 0px;
     }
 }
 
+/* Esta media query es para que el aside ocupe el largo de la página*/
 @media (max-width: 1200px) and (min-width: 721px) {
+    #contenedor {
+        position: relative;
+    }
+
     #aside {
-        padding-bottom: 9999px;
-        margin-bottom: -9999px;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+    }
+
+    #main {
+        float: right;
     }
 }
 
-/*< 720px*/
+/*< 720px Esta media query es para que el aside y el main se pongan uno encima del otro*/
 @media (max-width: 720px) {
     #aside {
         float: none;
@@ -313,14 +327,16 @@ body {
     }
 }
 
-/*< 600px*/
+/*< 600px Es para que se adapte a pantallas más pequeñas, los móviles*/
 @media (max-width: 600px) {
     #header {
         height: auto;
         padding: 16px 20px;
     }
 
-    .titulo { font-size: 20px; }
+    .titulo {
+        font-size: 20px;
+    }
 
     #nav {
         height: auto;
@@ -335,8 +351,13 @@ body {
         font-size: 12px;
     }
 
-    #caja-texto  { padding: 20px 16px; }
-    #caja-imagenes { padding: 16px; }
+    #caja-texto {
+        padding: 20px 16px;
+    }
+
+    #caja-imagenes {
+        padding: 16px;
+    }
 
     .menu-titulo {
         display: block;
